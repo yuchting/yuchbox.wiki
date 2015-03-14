@@ -1,28 +1,26 @@
-[https://github.com/yuchting/yuchbox/wiki/FAQ 什么是语盒]
-[https://github.com/yuchting/yuchbox/wiki/YuchBerry_Client_Help 语盒简短帮助说明]
-[https://github.com/yuchting/yuchbox/wiki/Update_Method 客户端安装、更新方法]
-[https://github.com/yuchting/yuchbox/wiki/ADSL_DDNS_yuchberry 配置ADSL+DDNS服务器]
-[https://github.com/yuchting/yuchbox/wiki/Router_DDNS_Config 路由器配置]
-[https://github.com/yuchting/yuchbox/wiki/fill_config_ini 填写Config文件]
-[https://github.com/yuchting/yuchbox/wiki/SSL_yuchberry 配置安全SSL的语盒]
-[https://github.com/yuchting/yuchbox/wiki/Password_Crypt 加密自己的邮件密码]
-[https://github.com/yuchting/yuchbox/wiki/fill_APN 填写客户端APN]
-[https://github.com/yuchting/yuchbox/wiki/YuchCaller_Sync 语电通同步服务器]
-[https://github.com/yuchting/yuchbox/wiki/Independent_Host_yuchberry 配置独立主机]
-[https://github.com/yuchting/yuchbox/wiki/Integration_Config_tool 集成配置工具]
-[https://github.com/yuchting/yuchbox/wiki/Use_introduction 使用语盒]
-[https://github.com/yuchting/yuchbox/wiki/Location_Mail 使用位置信息]
-[https://github.com/yuchting/yuchbox/wiki/YuchBerry_Weibo 使用Weibo模块]
-[https://github.com/yuchting/yuchbox/wiki/YuchBerry_IM 使用IM模块]
-[https://github.com/yuchting/yuchbox/wiki/Service_Book 关于Service Book]
-[https://github.com/yuchting/yuchbox/wiki/Connect_Error_info 错误/提示信息]
-[https://github.com/yuchting/yuchbox/wiki/AntiNetBroken_server 兼容断续膏服务器]
-[https://github.com/yuchting/yuchbox/wiki/Promote_list 改进列表]
-[https://github.com/yuchting/yuchbox/wiki/Yuchsign_Using_Intro 语盒官方服务]
-[https://github.com/yuchting/yuchbox/wiki/Invite_Mechanism 语盒帐号邀请机制]
-[https://github.com/yuchting/yuchbox/wiki/Thanks_sheet 感谢]
-[https://github.com/yuchting/yuchbox/wiki/Sponsor_yuchberry 赞助语盒]
-[https://github.com/yuchting/yuchbox/wiki/Why_Open_Source 为什么选择开源]
-[https://github.com/yuchting/yuchbox/wiki/Dev_from_Zero 开发者文档]
-
-    
+[https://github.com/yuchting/yuchbox/wiki/FAQ 什么是语盒]<br />
+[https://github.com/yuchting/yuchbox/wiki/YuchBerry_Client_Help 语盒简短帮助说明]<br />
+[https://github.com/yuchting/yuchbox/wiki/Update_Method 客户端安装、更新方法]<br />
+[https://github.com/yuchting/yuchbox/wiki/ADSL_DDNS_yuchberry 配置ADSL+DDNS服务器]<br />
+*[https://github.com/yuchting/yuchbox/wiki/Router_DDNS_Config 路由器配置]<br />
+*[https://github.com/yuchting/yuchbox/wiki/fill_config_ini 填写Config文件]<br />
+*[https://github.com/yuchting/yuchbox/wiki/SSL_yuchberry 配置安全SSL的语盒]<br />
+*[https://github.com/yuchting/yuchbox/wiki/Password_Crypt 加密自己的邮件密码]<br />
+*[https://github.com/yuchting/yuchbox/wiki/fill_APN 填写客户端APN]<br />
+*[https://github.com/yuchting/yuchbox/wiki/YuchCaller_Sync 语电通同步服务器]<br />
+[https://github.com/yuchting/yuchbox/wiki/Independent_Host_yuchberry 配置独立主机]<br />
+*[https://github.com/yuchting/yuchbox/wiki/Integration_Config_tool 集成配置工具]<br />
+[https://github.com/yuchting/yuchbox/wiki/Use_introduction 使用语盒]<br />
+*[https://github.com/yuchting/yuchbox/wiki/Location_Mail 使用位置信息]<br />
+*[https://github.com/yuchting/yuchbox/wiki/YuchBerry_Weibo 使用Weibo模块]<br />
+*[https://github.com/yuchting/yuchbox/wiki/YuchBerry_IM 使用IM模块]<br />
+*[https://github.com/yuchting/yuchbox/wiki/Service_Book 关于Service Book]<br />
+[https://github.com/yuchting/yuchbox/wiki/Connect_Error_info 错误/提示信息]<br />
+[https://github.com/yuchting/yuchbox/wiki/AntiNetBroken_server 兼容断续膏服务器]<br />
+[https://github.com/yuchting/yuchbox/wiki/Promote_list 改进列表]<br />
+[https://github.com/yuchting/yuchbox/wiki/Yuchsign_Using_Intro 语盒官方服务]<br />
+[https://github.com/yuchting/yuchbox/wiki/Invite_Mechanism 语盒帐号邀请机制]<br />
+[https://github.com/yuchting/yuchbox/wiki/Thanks_sheet 感谢]<br />
+[https://github.com/yuchting/yuchbox/wiki/Sponsor_yuchberry 赞助语盒]<br />
+[https://github.com/yuchting/yuchbox/wiki/Why_Open_Source 为什么选择开源]<br />
+[https://github.com/yuchting/yuchbox/wiki/Dev_from_Zero 开发者文档]<br />
