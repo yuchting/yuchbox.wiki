@@ -27,7 +27,7 @@
 ###  类Linux 平台 
 需要自己懂得最基本的Linux命令操作方式，如何登录服务器等等，请自行谷歌百度。<br />* 感谢莓友 joyoner 的亲情投稿 *
 * 设置 Locale，主要解决乱码问题
-{{{
+```
 echo export LC*ALL=\"zh*CN.utf8\" >> /etc/profile
 echo export LC*CTYPE=\"zh*CN.utf8\" >> /etc/profile
 echo export LANG=\"zh_CN.utf8\" >> /etc/profile
@@ -36,66 +36,66 @@ echo export LC*ALL=\"zh*CN.utf8\" >> /etc/bashrc
 echo export LC*CTYPE=\"zh*CN.utf8\" >> /etc/bashrc
 echo export LANG=\"zh_CN.utf8\" >> /etc/bashrc
 echo "" >> /etc/bashrc
-}}}
+```
 * 解决包依赖关系，安装IBM JRE，如果你已经有了java 运行环境就可以不需要在安装了。
-{{{
+```
 yum install -y compat-libstdc++** libXp**
 wget http://dl.dropbox.com/u/182853/ibm-java-i386-jre-6.0-9.0.i386.rpm
 rpm -ivh ibm-java-i386-jre-6.0-9.0.i386.rpm
 rm -f ibm-java-i386-jre-6.0-9.0.i386.rpm
-}}}
+```
 * 使用 java -version 查看是否安装成功。*
 * 设置PATH：
-{{{
+```
 echo "export PATH=/opt/ibm/java-i386-60/jre/bin:\$PATH" >> /etc/profile
 echo "export PATH=/opt/ibm/java-i386-60/jre/bin:\$PATH" >> /etc/bashrc
 echo "" >> /etc/bashrc
-}}}
+```
 * (可选步骤)关闭iptables允许用户连接：
-{{{
+```
 service iptables stop
-}}}
+```
 * 下载客户端，运行语盒(这里是1.1.716 的服务器版本，可能会有更高版本，具体请访问[这里](https://github.com/yuchting/yuchbox/#%E4%B8%8B%E8%BD%BD))
-{{{
+```
 wget http://yuchberry.googlecode.com/files/yuchberry*server*1.1.716.zip
 mv yuchberry*server*1.1.716.zip /usr/
 cd /usr/
 unzip yuch.zip
-}}}
+```
 * 如果运行 unzip的时候出现命令找不到请用 yum install unzip 解决 *
 * 配置邮箱信息，具体的配置看[这里](fill*config*ini)
-{{{
+```
 cd /usr/yuchberry*server*1.1.716
 vim config.xml
-}}}
+```
 * Windows 控制远程SSH linux，建议使用 notepad++ *
 * 测试运行，查看config.xml是否填写错误。
-{{{
+```
 cd /usr/yuchberry*server*1.1.716
 java -jar svr.jar
-}}}
+```
 如果出现 “prepare OK”的字样表示账户准备成功。否则就需要到[这里](Connect*Error*info)查找问题出现在那里了。 
 * 按 Ctrl+C 终止上面的程序，在语盒当前目录执行
-{{{
+```
 nohup java -jar svr.jar &
-}}}
+```
 让服务器程序永远运行在后台。可以使用
-{{{
+```
 top
 SHIFT+M 
-}}}
+```
 查看进程中是否有 Java
 * (可选 )制作开机自启的脚本 runsvr.sh ，得懂shell吧
-{{{
+```
 #!/bin/bash
 cd /usr/yuch/
 nohup /opt/ibm/java-i386-60/jre/bin/java -jar svr.jar &
-}}}
+```
 * (可选 ) <b>小内存VPS</b>
 一些小内存的VPS貌似跑不了几个语盒服务器，可以使用java的限制内存函数进行配置，使得可以多开几个服务器：
-{{{
+```
 java -Xms16m -Xmx40M -jar svr.jar &
-}}}
+```
 -Xms16m 参数是指最小JVM运行内存， -Xmx40M 是指最大运行内存，分配的越多，JVM越稳定，但是一般来说语盒服务器都会在40M以内，这样，小内存VPS就可以多运行几个服务器了。
 
 ###  测试服务器 

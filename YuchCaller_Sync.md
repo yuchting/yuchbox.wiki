@@ -16,30 +16,30 @@
 [![](http://clip2net.com/clip/m85555/1366767648-clip-8kb.png)]
 * 填写到语盒服务器的 config.xml 中
 config.xml 对最开始的<b>Yuchberry标签</b>，在最后加入两个属性：<b>yc*AccessToken</b> 与 <b>yc*RefreshToken</b> 填入上一步授权获得访问码。
-{{{
+```
 <Yuchberry ... yc*AccessToken="ya29.AHES6ZSq5TkKd1s0uNIqRILKyvCUG????????????" yc_RefreshToken="1/fuDZo*VdkjTLby-JiIH-FxYVZK?????????">
-}}}
+```
 语电通默认是使用80端口进行监听，但是也可以加入 <b>yc_port</b> 字段来指定语电通开启监听的端口，如下所示（开启88端口）:
-{{{
+```
 <Yuchberry ... yc*port="88" yc_AccessToken="ya29.AHES6ZSq5TkKd1s0uNIqRILKyvCUG????????????" yc_RefreshToken="1/fuDZo*VdkjTLby-JiIH-FxYVZK?????????">
-}}}
+```
 * 下载语电通服务器程序
 访问语电通服务器[下载页面](https://code.google.com/p/yuchcaller/downloads/list)现在最新的<strong>语电通服务器 sync_svr.jar 文件</strong>，并且上传到与<strong>语盒服务器 svr.jar 文件同一目录</strong>。
 * 下载语盒服务器最新版本
 到语盒服务器[下载页面](https://github.com/yuchting/yuchbox/downloads/list)下载最新的服务器，至少是<strong>语盒1.16版本</strong>的服务器。低版本的服务器不支持启动语电通服务器。
 * 修改启动语盒服务器的脚本
 之前服务器里面的启动脚本如下(runSvr.bat runSvr.sh)：
-{{{
+```
 java -jar svr.jar
-}}}
+```
 将其改成如下启动脚本：
-{{{
+```
 java -Xbootclasspath/a:./sync_svr.jar -jar svr.jar
-}}}
+```
 如果是 GNU/Linux 服务器环境，前面加得有 nohup 参数的话，就是如下方式：
-{{{
+```
 nohup java -Xbootclasspath/a:./sync_svr.jar -jar svr.jar &
-}}}
+```
 
 服务器运行更改过的脚本，如果看到如下输出提示，表示语盒服务器运行同步服务器成功了。
 [![](http://clip2net.com/clip/m85555/1366717199-clip-2kb.png)]

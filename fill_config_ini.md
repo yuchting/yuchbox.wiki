@@ -10,14 +10,14 @@
 - 以下是初始配置，如果之后有删减，增加，可能没有及时更新，请以下载之后的服务器包中的config.xml文件为准。
 
 ## 主配置字段说明
-{{{
+```
 <Yuchberry	
 userPassword="111111"	
 serverPort="9716"
 	pushInterval="10"
 	userSSL="0"
 	convertoSimpleChar="0">
-}}}
+```
 
 ### userPassword（用户密码）
 用户密码。这个密码不是邮箱密码，建议不要和邮箱密码一样，用于认证推送客户端。这个密码也必须和SSL生成证书的密码一样，yuchberry SSL配置请看[这里](https://github.com/yuchting/yuchbox/wiki/SSL_yuchberry)。例如 userPassword=111111
@@ -44,7 +44,7 @@ yuchberry server 监听端口,负责与手机端通讯，推送服务器。在[�
 关于 yc*port 、yc_AccessToken、yc_RefreshToken 的说明，详细见[这里](https://code.google.com/p/yuchberry/wiki/YuchCaller*Sync)。
 
 ## Email账户配置说明
-{{{
+```
 <EmailAccount
 		account="yuchberry@gmail.com"
 		password=""
@@ -63,7 +63,7 @@ yuchberry server 监听端口,负责与手机端通讯，推送服务器。在[�
 		
 		appendHTML="0"
 	/>
-}}}
+```
 
 ### account（帐户名称）
 完整账户名称，也就是需要推送的邮箱地址，例如yuchberry@gmail.com。不能填写yuchberry，如果填写错误，比如yuchberry@gmal.com，是可以收到信件，但是发送不出去。
@@ -105,11 +105,11 @@ password 填写的密码明文，无法保证在服务器被黑之后的密码�
 
 ## 推送多个邮箱
 如果想推送多个邮箱，就填写多个 
-{{{
+```
 <EmailAccount /> 
-}}} 
+``` 
 tag，这样就可以顺序推送了，第一个邮箱是发邮件的默认邮箱。回复邮件使用的是发送者发送的邮箱地址，而转发和新邮件发送，都是默认使用第一个邮箱发送。如果想推送两个邮箱，那么config.xml就会看起来像下面：
-{{{
+```
 <Yuchberry	userPassword="520530"	serverPort="9716"	pushInterval="10"	userSSL="1"	convertoSimpleChar="1"	>
 	<EmailAccount
 		account="yuchting@gmail.com"
@@ -144,12 +144,12 @@ tag，这样就可以顺序推送了，第一个邮箱是发邮件的默认邮�
 		appendHTML="0"
 	/>
 </Yuchberry>
-}}}
+```
 如果有多个邮件帐户，在客户端新建发送邮件的时候，需要一个<b>默认邮箱</b>来发送，可以在客户端的高级设置里面进行配置。回复、转发则是使用的对应邮箱帐户。
 
 ## 各个邮箱的配置模版
 ###  gmail.com
-{{{
+```
 	<EmailAccount
 		account="yuchberry@gmail.com"
 		password=""
@@ -166,9 +166,9 @@ tag，这样就可以顺序推送了，第一个邮箱是发邮件的默认邮�
 		
 		appendHTML="0"
 	/>
-}}}
+```
 ###  163 网易
-{{{
+```
 	<EmailAccount
 		account="yuchberry@163.com"
 		password=""
@@ -185,9 +185,9 @@ tag，这样就可以顺序推送了，第一个邮箱是发邮件的默认邮�
 		
 		appendHTML="0"
 	/>
-}}}
+```
 ###  vip.163 
-{{{
+```
 	<EmailAccount
 		account="yuchberry@vip.163.com"
 		password=""
@@ -204,9 +204,9 @@ tag，这样就可以顺序推送了，第一个邮箱是发邮件的默认邮�
 		
 		appendHTML="0"
 	/>
-}}}
+```
 ###  126 
-{{{
+```
 	<EmailAccount
 		account="yuchberry@126.com"
 		password=""
@@ -223,11 +223,11 @@ tag，这样就可以顺序推送了，第一个邮箱是发邮件的默认邮�
 		
 		appendHTML="0"
 	/>
-}}}
+```
 ###  QQ 
 QQ 邮箱存在着很多不稳定因素，如果失败，需要等等再同步。<br>
 请使用浏览器访问QQ邮箱，确保其pop3/imap选项已经打开 [查看帮助](http://service.mail.qq.com/cgi-bin/help?subtype=1&id=26&no=308\)
-{{{
+```
 	<EmailAccount
 		account="yuchberry@qq.com"
 		password=""
@@ -244,11 +244,11 @@ QQ 邮箱存在着很多不稳定因素，如果失败，需要等等再同步�
 		
 		appendHTML="0"
 	/>
-}}}
+```
 ###  vip QQ 
 QQ 邮箱存在着很多不稳定因素，有的时候同步不上，需要等等再同步。注意：<b>useFullNameSignIn="1"</b><br>
 请使用浏览器访问QQ邮箱，确保其pop3/imap选项已经打开 [查看帮助](http://service.mail.qq.com/cgi-bin/help?subtype=1&id=26&no=308\)
-{{{
+```
 	<EmailAccount
 		account="yuchberry@vip.qq.com"
 		password=""
@@ -265,9 +265,9 @@ QQ 邮箱存在着很多不稳定因素，有的时候同步不上，需要等�
 		
 		appendHTML="0"
 	/>
-}}}
+```
 ###  yahoo.com 
-{{{
+```
 	<EmailAccount
 		account="yuchberry@yahoo.com"
 		password=""
@@ -284,11 +284,11 @@ QQ 邮箱存在着很多不稳定因素，有的时候同步不上，需要等�
 		
 		appendHTML="0"
 	/>
-}}}
+```
 ###  yahoo.com.cn 
 465 端口可能会连接失败。<br>
 雅虎邮箱免费版貌似不支持pop的链接，请确认可以在web界面配置pop选项 [查看帮助](http://help.cn.yahoo.com/answerpage_3631.html)
-{{{
+```
 	<EmailAccount
 		account="yuchberry@yahoo.com.cn"
 		password=""
@@ -305,11 +305,11 @@ QQ 邮箱存在着很多不稳定因素，有的时候同步不上，需要等�
 		
 		appendHTML="0"
 	/>
-}}}
+```
 ###  yahoo.cn 
 465 端口可能会连接失败。<br>
 雅虎邮箱免费版貌似不支持pop的链接，请确认可以在web界面配置pop选项 [查看帮助](http://help.cn.yahoo.com/answerpage_3631.html)
-{{{
+```
 	<EmailAccount
 		account="yuchberry@yahoo.cn"
 		password=""
@@ -326,10 +326,10 @@ QQ 邮箱存在着很多不稳定因素，有的时候同步不上，需要等�
 		
 		appendHTML="0"
 	/>
-}}}
+```
 ###  hotmail.com 
 hotmail 只能支持pop3，他的典型轮询间隔是15分钟，基本无法推送，不建议使用
-{{{
+```
 	<EmailAccount
 		account="yuchberry@hotmail.com"
 		password=""
@@ -346,10 +346,10 @@ hotmail 只能支持pop3，他的典型轮询间隔是15分钟，基本无法推
 		
 		appendHTML="0"
 	/>
-}}}
+```
 ###  live.com 
 hotmail / live.com 只能支持pop3，他的典型轮询间隔是15分钟，基本无法推送，不建议使用
-{{{
+```
 	<EmailAccount
 		account="yuchberry@live.com"
 		password=""
@@ -366,10 +366,10 @@ hotmail / live.com 只能支持pop3，他的典型轮询间隔是15分钟，基�
 		
 		appendHTML="0"
 	/>
-}}}
+```
 
 ###  sina.com 
-{{{
+```
 	<EmailAccount
 		account="yuchberry@sina.com"
 		password=""
@@ -386,9 +386,9 @@ hotmail / live.com 只能支持pop3，他的典型轮询间隔是15分钟，基�
 		
 		appendHTML="0"
 	/>
-}}}
+```
 ###  139.com 
-{{{
+```
 	<EmailAccount
 		account="yuchberry@139.com"
 		password=""
@@ -405,9 +405,9 @@ hotmail / live.com 只能支持pop3，他的典型轮询间隔是15分钟，基�
 		
 		appendHTML="0"
 	/>
-}}}
+```
 ###  tom.com 
-{{{
+```
 	<EmailAccount
 		account="yuchberry@tom.com"
 		password=""
@@ -424,9 +424,9 @@ hotmail / live.com 只能支持pop3，他的典型轮询间隔是15分钟，基�
 		
 		appendHTML="0"
 	/>
-}}}
+```
 ###  21cn.com 
-{{{
+```
 	<EmailAccount
 		account="yuchberry@21cn.com"
 		password=""
@@ -443,9 +443,9 @@ hotmail / live.com 只能支持pop3，他的典型轮询间隔是15分钟，基�
 		
 		appendHTML="0"
 	/>
-}}}
+```
 ###  Google App 企业邮箱 
-{{{
+```
 	<EmailAccount
 		account="yuchberry@yuchs.com"
 		password=""
@@ -462,9 +462,9 @@ hotmail / live.com 只能支持pop3，他的典型轮询间隔是15分钟，基�
 		
 		appendHTML="0"
 	/>
-}}}
+```
 ###  QQ企业邮箱 
-{{{
+```
 	<EmailAccount
 		account="yuchberry@yuchs.com"
 		password=""
@@ -481,9 +481,9 @@ hotmail / live.com 只能支持pop3，他的典型轮询间隔是15分钟，基�
 		
 		appendHTML="0"
 	/>
-}}}
+```
 ###  163 网易企业邮箱 
-{{{
+```
 	<EmailAccount
 		account="yuchberry@yuchs.com"
 		password=""
@@ -500,9 +500,9 @@ hotmail / live.com 只能支持pop3，他的典型轮询间隔是15分钟，基�
 		
 		appendHTML="0"
 	/>
-}}}
+```
 ###  163 网易免费企业邮 
-{{{
+```
 	<EmailAccount
 		account="yuchberry@yuchs.com"
 		password=""
@@ -519,7 +519,7 @@ hotmail / live.com 只能支持pop3，他的典型轮询间隔是15分钟，基�
 		
 		appendHTML="0"
 	/>
-}}}
+```
 
 ## 配置Weibo模块
 请查看[这个文档](YuchBerry_Weibo)，获得详细配置步骤。

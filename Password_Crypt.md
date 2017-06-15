@@ -19,38 +19,38 @@
 [![](http://i.imgur.com/ZaeDh.jpg)]
 
 密码算子在使用工具的时候，填写的是一个明文，但事实上加密解密的时候，算子并不是这个明文，而是使用MD5算法处理过的：
-{{{
+```
 KEY = MD5(key)
 
 PASSWORD = DES(KEY,password)
-}}}
+```
 上面图中工具显示的公式：
-{{{
+```
 KEY = MD5("111")
 
 "cf490ecbdc4719bbef8857158d44258d" = DES(KEY,"password")
-}}}
+```
 
 ##  使用加密密码 
 
 * 服务器准备
 填写config.xml的时候，以前填写 EmailAccount 标签的时候，字段 password的时候是明文密码，例如：
-{{{
+```
 <EmailAccount 
 account="yuchberry@gmail.com" 
 password="password" 
 ...
 />
-}}}
+```
 现在加入一个字段 <font color="red">cryptPassword</font> ，用于填写工具算出来的加密密码，而且要把原来的<font color="red">password留空</font>，如果不留空，程序会优先选择明文密码登录。从上面的例子来看，就是:
-{{{
+```
 <EmailAccount 
 account="yuchberry@gmail.com" 
 password="" 
 cryptPassword="cf490ecbdc4719bbef8857158d44258d" 
 ...
 />
-}}}
+```
 当然，那个加密算子 MD5("111")，config.xml是不知道，在运行的服务器的时候，会出现一句话：<br />**PasswordKey is Empty, wait for client send PasswordKey* <br />而不是之前的 <br />*prepare Email account < xxx@xxx.xx > OK**<br />
 因为服务器无法知道加密算子是什么，也就无法解密这个密码登录服务器，它需要等待客户端把这个加密算子发过来。
 * 客户端准备

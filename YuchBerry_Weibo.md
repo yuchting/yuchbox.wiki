@@ -51,7 +51,7 @@ Sina Weibo等国内Weibo对于这条选项来说有用，就是把原始内容�
 * 填写config.xml配置文件
 * <b>配置Tag</b>
 通过上面获得 **访问令牌* 之后，就可以填写 config.xml 配置文件了，新加了一组以   *WeiboAccount* 的Tag，里面通过 *type* 属性来区分类型，现在有 *sina* *tw* *qq** 几种类型，之后可能会加入更多的Weibo Type。上面获得的令牌（Token）填写如下：
-{{{
+```
 <?xml version="1.0" encoding="UTF-8"?>
 <Yuchberry userPassword="111111" serverPort="9716" pushInterval="10" userSSL="0" convertoSimpleChar="0" >
 
@@ -71,7 +71,7 @@ Sina Weibo等国内Weibo对于这条选项来说有用，就是把原始内容�
 	/>
 ...
 />
-}}}
+```
 config.xml 主要属性配置（推送端口、轮训间隔等等），和PushMail配置在[这里](fill*config*ini)。<br />
 <b>极度注意:</b> 这里的从理论上来讲，语盒支持多个相同的 **type* WeiboAccount标签（也就是说推送多个SinaWeibo账户），但是在真正使用的时候，比如回复、转发、评论等等会有一些意想不到的误解，所以不建议使用多个相同 *type** WeiboAccount标签。
 * <b>配置Tag 属性</b>

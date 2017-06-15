@@ -16,7 +16,7 @@ IM 界面非常简单，不需要过多的解释就能熟悉。点击每一个�
 ## 配置服务器
 
 同样是修改[config.xml文件](https://github.com/yuchting/yuchbox/wiki/fill*config*ini)，里面加入了一个新的tag <b>IMAccount</b> (如下是两个帐号的的Gtalk)：
-{{{
+```
 <Yuchberry ... >
 	
 	...
@@ -44,7 +44,7 @@ IM 界面非常简单，不需要过多的解释就能熟悉。点击每一个�
 	/>
 
 </Yuchberry>
-}}}
+```
 
 <b>type</b> 目前只有<b>gtalk</b> <b>xmpp</b>，之后可能会加入 <b>msn</b> <b>fetion</b> 的类型，请暂且等待。
 

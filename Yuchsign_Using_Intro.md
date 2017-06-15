@@ -47,7 +47,7 @@
 有一点需要着重说明的是：<font color="red">官方服务不会因为你是试用、最低的等级用户，就降低服务质量，反之亦然。</font>换句话说就是，如果你在试用期间内无法使用、推送速度慢、收不到邮件，那么你在付费之后，也是一样的无法使用、推送速度慢、收不到邮件。这也是语盒和其他第三方付费邮件系统不一样的地方。
 
 现在语盒提供邮件、微博、IM（GTalk）推送服务，自动配置POP3/IMAP 的邮箱如下：
-{{{
+```
 	@gmail.com,imaps,imap.gmail.com,993,smtp.gmail.com,587,0
 	@163.com,imap,imap.163.com,143,smtp.163.com,25,0
 	@126.com,imap,imap.126.com,143,smtp.126.com,25,0
@@ -64,7 +64,7 @@
 	@21cn.com,pop3,pop.21cn.com,110,smtp.21cn.com,25,0
 	@foxmail.com,imap,imap.qq.com,143,smtp.qq.com,25,1,请使用浏览器访问foxmail邮箱，确保其pop3/imap选项已经打开\n<a href=\"http://service.mail.qq.com/cgi-bin/help?subtype=1&id=26&no=308\" target=_blank>查看帮助</a>
 	@sohu.com,imap,mail.sohu.com,143,mail.sohu.com,25,0
-}}}
+```
 推荐使用163、126、gmail的邮箱进行推送。其他地址需要自己手动配置。
 
 <b>推送Weibo</b>的配置详细参见[这里](https://github.com/yuchting/yuchbox/wiki/YuchBerry*Weibo#Yuch_Sign*配置)。 
