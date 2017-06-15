@@ -1,0 +1,527 @@
+
+#  填写服务器 config.xml 文件 
+
+
+服务器配置需要一个简单的说明，用于填写语盒中间服务器访问的邮箱服务器地址、用户、密码等等。这个说明存放在config.xml 文件里面。注意如下事项：
+- 请用 <b>notepad++ UltraEdit</b> 等兼容UTF-8格式的文本编辑器编辑、保存Config.xml文件，不然程序会解析出错
+- 这个配置文件是利用xml配置的，xml是一种标记语言，语法很简单，不会的自己可以google一下，例如[这样](http://www.google.com.hk/search?rlz=1C1GPEA_enCN394CN394&sourceid=chrome&ie=UTF-8&q=xml)。
+- 所有的** “是否”** 选项都是填写1为“是”，0或者其他值为否。
+- 密码字段包涵 <b>& < > " '</b> 分别替换成 <b>&amp; &lt; &gt; &quot; &apos; </b>。因为xml的字符串字段解析的时候无法处理上述字符，详情见[XML转义字符](http://www.google.com.hk/search?hl=zh-CN&newwindow=1&safe=strict&rlz=1C1GPEA*enCN394CN394&q=XML+%E8%BD%AC%E4%B9%89%E5%AD%97%E7%AC%A6&oq=XML+%E8%BD%AC%E4%B9%89%E5%AD%97%E7%AC%A6&aq=f&aqi=g-g2g-m1&aql=&gs_sm=e&gs*upl=8117l8117l0l8896l1l1l0l0l0l0l190l190l0.1l1l0)。
+- 以下是初始配置，如果之后有删减，增加，可能没有及时更新，请以下载之后的服务器包中的config.xml文件为准。
+
+## 主配置字段说明
+{{{
+<Yuchberry	
+userPassword="111111"	
+serverPort="9716"
+	pushInterval="10"
+	userSSL="0"
+	convertoSimpleChar="0">
+}}}
+
+### userPassword（用户密码）
+用户密码。这个密码不是邮箱密码，建议不要和邮箱密码一样，用于认证推送客户端。这个密码也必须和SSL生成证书的密码一样，yuchberry SSL配置请看[这里](https://github.com/yuchting/yuchbox/wiki/SSL_yuchberry)。例如 userPassword=111111
+
+### serverPort（主机端口）
+yuchberry server 监听端口,负责与手机端通讯，推送服务器。在[客户端的设置](https://github.com/yuchting/yuchbox/wiki/ADSL*DDNS*yuchberry#配置客户端)需要用到他。例如 serverPort=9716
+
+### pushInterval（推送间隔）
+语盒中间服务器到邮件服务器上取信间隔，单位为秒，间隔越小，服务器占用资源越多。但是Push 到客户端的延迟也就越小。最小值为1。 例如 pushInterval=10。<font color="red">对于有些邮箱来说，有一定的安全性，所以过短的间隔会导致邮箱锁定，IMAP/POP3方式无法访问，需要去手动解锁</font>
+
+### userSSL（语盒客户端是否使用SSL来连接服务器）
+是否使用自己生成的SSL证书进行推送。这个选项如果为1，则表示需要，为0或者其他值，表示不许要。SSL具体配置（生成证书，配置客户端等）看[这里](https://github.com/yuchting/yuchbox/wiki/SSL_yuchberry)。例如 userSSL=0
+
+### convertoSimpleChar（简体转换繁体）
+是否将服务器所有的字符串转换成简体。由于黑莓上的字体无法混用，所以使用简体中文的朋友显示不了繁体中文，索性，用服务器将其转换成简体，发送到手机上。 
+
+###  disableLog（禁止输出log日志）
+用于表示是否禁用log日志的输出，默认是关闭的（就是可以输出日志的）。
+
+###  disableReport（禁止发送统计数据）
+语盒由于需要更好的开发产品，用户在使用的过程中，可能需要中间服务器发送统计数据给语盒官方服务器，如果将其写为 1 就是禁止发送这个统计数据。
+默认是发送的。这个统计信息<b>绝对不会涉及</b>用户隐私（包括密码，信件、微博、聊天内容等等），只有数量和容量。请你相信语盒开发者们，能够开发出更好的推送软件。
+###  yc_port（语电通同步）
+关于 yc*port 、yc_AccessToken、yc_RefreshToken 的说明，详细见[这里](https://code.google.com/p/yuchberry/wiki/YuchCaller*Sync)。
+
+## Email账户配置说明
+{{{
+<EmailAccount
+		account="yuchberry@gmail.com"
+		password=""
+		sendName="语盒"
+		signinName=""
+
+		useFullNameSignIn="0"
+		
+		protocol="imaps"
+		host="imap.gmail.com"
+		port="993"
+		
+		protocol_send="smtp"
+		host_send="smtp.gmail.com"
+		port_send="587"
+		
+		appendHTML="0"
+	/>
+}}}
+
+### account（帐户名称）
+完整账户名称，也就是需要推送的邮箱地址，例如yuchberry@gmail.com。不能填写yuchberry，如果填写错误，比如yuchberry@gmal.com，是可以收到信件，但是发送不出去。
+
+### protocol（邮局连接协议）
+用于接收邮件的协议，有如下选择 **pop3 pop3s imap imaps** ，带s的是用于 SSL 安全链接，例如 protocol=imaps   需要邮件服务器的支持，Gmail 配置如下图，其他邮箱不一而同。
+
+[![](http://imgur.com/Yj4gW.jpg)]
+
+###  sendName（发送者名字）
+如果你不想自己发送的时候别人收到的是赤裸裸的邮件地址的话，可以将其填上你希望别人看到的名字。例如 "语盒"
+###  signinName（登录邮箱的登录名，大多数留空即可）
+<b>绝大部分情况留空即可</b>。一般来说，登录名与邮箱地址都有关系，邮箱地址为<b>yuchberry@yuchs.com</b> 那么登录名就是 <b>yuchberry</b> 或者是 <b>yuchberry@yuchs.com</b> ，这个格式可以通过 <b>[useFullNameSignIn](fill*config*ini#useFullNameSignIn)</b> 进行控制，但是如果你的登录名为 <b>diffName@yuchs.com</b> 那就必须通过这个字段控制了。如果这个字段非空，那么服务器就会使用这个字段的值登录邮箱，收发邮件。
+### host（邮局取信主机地址）
+邮件服务主机地址。例如 host=imap.gmail.com
+### port（邮局取信主机端口）
+邮件服务端口号。例如 port=993
+### password（帐户密码）
+邮箱密码，当然这个谁都不应该忘记。 例如 password=123456
+### cryptPassword（加密后的密码）
+password 填写的密码明文，无法保证在服务器被黑之后的密码安全，于是就增加一个加密过后的密码字段，详细的配置在[这里](Password_Crypt)。
+### useFullNameSignIn（是否使用全地址登录）
+是否利用全地址登录邮箱。有些邮箱需要用全地址xxxx@host.com 而不是xxxx作为用户名称。例如hotmail，谷歌企业邮箱、foxmail（因为使用的是pop.qq.com）、vip.qq.com等等，就貌似需要全地址登录。
+### protocol_send（发送邮件协议）
+发送邮件使用的协议，几乎都是smtp。例如 protocol_send=smtp
+### host_send（发送邮件连接的邮局主机）
+发送邮件的主机地址。例如 host_send=smtp.gmail.com
+### port_send（发送邮件连接的邮局主机端口）
+发送邮件的主机端口。例如 port_send=587
+
+*以上属性配置具体参考邮件系统的帮助。比如gmail的就在[这里](http://mail.google.com/support/?hl=zh_CN&p=inbox&rd=1)，具体的IMAP配置在[这里](http://mail.google.com/support/bin/topic.py?hl=cn&topic=12913)，POP3在[这里](http://mail.google.com/support/bin/topic.py?hl=cn&topic=12912)。*
+
+
+### appendHTML（是否将HTML邮件转化成纯文本，附加在正文后面）
+是否将HTML 转化成纯文本，并且跟随在正文的后面。这个选项有点古怪，但是如果你邮箱订阅的有谷歌咨询，而且用手机的自带HTML查看器打不开手机浏览器的话，就会需要这个功能了。
+
+###  pushHistoryMsg （是否推送历史消息）
+每当字段对于POP3协议来说，最好不要选择，因为无法标记POP3的信件为已读信件，所以会在每次重启服务器的时候把很多收过的信件推送过来。IMAP可以选择这个为 1 ，默认值为 0。
+
+## 推送多个邮箱
+如果想推送多个邮箱，就填写多个 
+{{{
+<EmailAccount /> 
+}}} 
+tag，这样就可以顺序推送了，第一个邮箱是发邮件的默认邮箱。回复邮件使用的是发送者发送的邮箱地址，而转发和新邮件发送，都是默认使用第一个邮箱发送。如果想推送两个邮箱，那么config.xml就会看起来像下面：
+{{{
+<Yuchberry	userPassword="520530"	serverPort="9716"	pushInterval="10"	userSSL="1"	convertoSimpleChar="1"	>
+	<EmailAccount
+		account="yuchting@gmail.com"
+		password=""
+		
+		useFullNameSignIn="0"
+		
+		protocol="imaps"
+		host="imap.gmail.com"
+		port="993"
+		
+		protocol_send="smtp"
+		host_send="smtp.gmail.com"
+		port_send="587"
+		
+		appendHTML="1"
+	/>
+	<EmailAccount
+		account="yuchberry@gmail.com"
+		password=""
+		
+		useFullNameSignIn="0"
+		
+		protocol="imaps"
+		host="imap.gmail.com"
+		port="993"
+		
+		protocol_send="smtp"
+		host_send="smtp.gmail.com"
+		port_send="587"
+		
+		appendHTML="0"
+	/>
+</Yuchberry>
+}}}
+如果有多个邮件帐户，在客户端新建发送邮件的时候，需要一个<b>默认邮箱</b>来发送，可以在客户端的高级设置里面进行配置。回复、转发则是使用的对应邮箱帐户。
+
+## 各个邮箱的配置模版
+###  gmail.com
+{{{
+	<EmailAccount
+		account="yuchberry@gmail.com"
+		password=""
+		
+		useFullNameSignIn="0"
+		
+		protocol="imaps"
+		host="imap.gmail.com"
+		port="993"
+		
+		protocol_send="smtp"
+		host_send="smtp.gmail.com"
+		port_send="587"
+		
+		appendHTML="0"
+	/>
+}}}
+###  163 网易
+{{{
+	<EmailAccount
+		account="yuchberry@163.com"
+		password=""
+		
+		useFullNameSignIn="0"
+		
+		protocol="imap"
+		host="imap.163.com"
+		port="143"
+		
+		protocol_send="smtp"
+		host_send="smtp.163.com"
+		port_send="25"
+		
+		appendHTML="0"
+	/>
+}}}
+###  vip.163 
+{{{
+	<EmailAccount
+		account="yuchberry@vip.163.com"
+		password=""
+		
+		useFullNameSignIn="0"
+		
+		protocol="imap"
+		host="imap.vip.163.com"
+		port="143"
+		
+		protocol_send="smtp"
+		host_send="smtp.vip.163.com"
+		port_send="25"
+		
+		appendHTML="0"
+	/>
+}}}
+###  126 
+{{{
+	<EmailAccount
+		account="yuchberry@126.com"
+		password=""
+		
+		useFullNameSignIn="0"
+		
+		protocol="imap"
+		host="imap.126.com"
+		port="143"
+		
+		protocol_send="smtp"
+		host_send="smtp.126.com"
+		port_send="25"
+		
+		appendHTML="0"
+	/>
+}}}
+###  QQ 
+QQ 邮箱存在着很多不稳定因素，如果失败，需要等等再同步。<br>
+请使用浏览器访问QQ邮箱，确保其pop3/imap选项已经打开 [查看帮助](http://service.mail.qq.com/cgi-bin/help?subtype=1&id=26&no=308\)
+{{{
+	<EmailAccount
+		account="yuchberry@qq.com"
+		password=""
+		
+		useFullNameSignIn="0"
+		
+		protocol="imap"
+		host="imap.qq.com"
+		port="143"
+		
+		protocol_send="smtp"
+		host_send="smtp.qq.com"
+		port_send="25"
+		
+		appendHTML="0"
+	/>
+}}}
+###  vip QQ 
+QQ 邮箱存在着很多不稳定因素，有的时候同步不上，需要等等再同步。注意：<b>useFullNameSignIn="1"</b><br>
+请使用浏览器访问QQ邮箱，确保其pop3/imap选项已经打开 [查看帮助](http://service.mail.qq.com/cgi-bin/help?subtype=1&id=26&no=308\)
+{{{
+	<EmailAccount
+		account="yuchberry@vip.qq.com"
+		password=""
+		
+		useFullNameSignIn="1"
+		
+		protocol="imap"
+		host="imap.qq.com"
+		port="143"
+		
+		protocol_send="smtp"
+		host_send="smtp.qq.com"
+		port_send="25"
+		
+		appendHTML="0"
+	/>
+}}}
+###  yahoo.com 
+{{{
+	<EmailAccount
+		account="yuchberry@yahoo.com"
+		password=""
+		
+		useFullNameSignIn="0"
+		
+		protocol="imaps"
+		host="apple.imap.mail.yahoo.com"
+		port="993"
+		
+		protocol_send="smtp"
+		host_send="apple.smtp.mail.yahoo.com"
+		port_send="587"
+		
+		appendHTML="0"
+	/>
+}}}
+###  yahoo.com.cn 
+465 端口可能会连接失败。<br>
+雅虎邮箱免费版貌似不支持pop的链接，请确认可以在web界面配置pop选项 [查看帮助](http://help.cn.yahoo.com/answerpage_3631.html)
+{{{
+	<EmailAccount
+		account="yuchberry@yahoo.com.cn"
+		password=""
+		
+		useFullNameSignIn="0"
+		
+		protocol="pop3"
+		host="pop.mail.yahoo.com.cn"
+		port="110"
+		
+		protocol_send="smtp"
+		host_send="smtp.mail.yahoo.com.cn"
+		port_send="25"
+		
+		appendHTML="0"
+	/>
+}}}
+###  yahoo.cn 
+465 端口可能会连接失败。<br>
+雅虎邮箱免费版貌似不支持pop的链接，请确认可以在web界面配置pop选项 [查看帮助](http://help.cn.yahoo.com/answerpage_3631.html)
+{{{
+	<EmailAccount
+		account="yuchberry@yahoo.cn"
+		password=""
+		
+		useFullNameSignIn="1"
+		
+		protocol="pop3"
+		host="pop.mail.yahoo.cn"
+		port="110"
+		
+		protocol_send="smtp"
+		host_send="smtp.mail.yahoo.cn"
+		port_send="25"
+		
+		appendHTML="0"
+	/>
+}}}
+###  hotmail.com 
+hotmail 只能支持pop3，他的典型轮询间隔是15分钟，基本无法推送，不建议使用
+{{{
+	<EmailAccount
+		account="yuchberry@hotmail.com"
+		password=""
+		
+		useFullNameSignIn="1"
+		
+		protocol="pop3s"
+		host="pop3.live.com"
+		port="995"
+		
+		protocol_send="smtp"
+		host_send="smtp.live.com"
+		port_send="587"
+		
+		appendHTML="0"
+	/>
+}}}
+###  live.com 
+hotmail / live.com 只能支持pop3，他的典型轮询间隔是15分钟，基本无法推送，不建议使用
+{{{
+	<EmailAccount
+		account="yuchberry@live.com"
+		password=""
+		
+		useFullNameSignIn="0"
+		
+		protocol="pop3s"
+		host="pop3.live.com"
+		port="995"
+		
+		protocol_send="smtp"
+		host_send="smtp.live.com"
+		port_send="587"
+		
+		appendHTML="0"
+	/>
+}}}
+
+###  sina.com 
+{{{
+	<EmailAccount
+		account="yuchberry@sina.com"
+		password=""
+		
+		useFullNameSignIn="0"
+		
+		protocol="pop3"
+		host="pop3.sina.com"
+		port="110"
+		
+		protocol_send="smtp"
+		host_send="smtp.sina.com"
+		port_send="25"
+		
+		appendHTML="0"
+	/>
+}}}
+###  139.com 
+{{{
+	<EmailAccount
+		account="yuchberry@139.com"
+		password=""
+		
+		useFullNameSignIn="0"
+		
+		protocol="imap"
+		host="imap.139.com"
+		port="143"
+		
+		protocol_send="smtp"
+		host_send="smtp.139.com"
+		port_send="25"
+		
+		appendHTML="0"
+	/>
+}}}
+###  tom.com 
+{{{
+	<EmailAccount
+		account="yuchberry@tom.com"
+		password=""
+		
+		useFullNameSignIn="0"
+		
+		protocol="pop3"
+		host="pop.tom.com"
+		port="110"
+		
+		protocol_send="smtp"
+		host_send="smtp.tom.com"
+		port_send="25"
+		
+		appendHTML="0"
+	/>
+}}}
+###  21cn.com 
+{{{
+	<EmailAccount
+		account="yuchberry@21cn.com"
+		password=""
+		
+		useFullNameSignIn="0"
+		
+		protocol="pop3"
+		host="pop.21cn.com"
+		port="110"
+		
+		protocol_send="smtp"
+		host_send="smtp.21cn.com"
+		port_send="25"
+		
+		appendHTML="0"
+	/>
+}}}
+###  Google App 企业邮箱 
+{{{
+	<EmailAccount
+		account="yuchberry@yuchs.com"
+		password=""
+		
+		useFullNameSignIn="1"
+		
+		protocol="imaps"
+		host="imap.gmail.com"
+		port="993"
+		
+		protocol_send="smtp"
+		host_send="smtp.gmail.com"
+		port_send="587"
+		
+		appendHTML="0"
+	/>
+}}}
+###  QQ企业邮箱 
+{{{
+	<EmailAccount
+		account="yuchberry@yuchs.com"
+		password=""
+		
+		useFullNameSignIn="1"
+		
+		protocol="imap"
+		host="imap.exmail.qq.com"
+		port="143"
+		
+		protocol_send="smtp"
+		host_send="smtp.exmail.qq.com"
+		port_send="25"
+		
+		appendHTML="0"
+	/>
+}}}
+###  163 网易企业邮箱 
+{{{
+	<EmailAccount
+		account="yuchberry@yuchs.com"
+		password=""
+		
+		useFullNameSignIn="1"
+		
+		protocol="imap"
+		host="imap.qiye.163.com"
+		port="143"
+		
+		protocol_send="smtp"
+		host_send="smtp.qiye.163.com"
+		port_send="25"
+		
+		appendHTML="0"
+	/>
+}}}
+###  163 网易免费企业邮 
+{{{
+	<EmailAccount
+		account="yuchberry@yuchs.com"
+		password=""
+		
+		useFullNameSignIn="1"
+		
+		protocol="imap"
+		host="imap.ym.163.com"
+		port="143"
+		
+		protocol_send="smtp"
+		host_send="smtp.ym.163.com"
+		port_send="25"
+		
+		appendHTML="0"
+	/>
+}}}
+
+## 配置Weibo模块
+请查看[这个文档](YuchBerry_Weibo)，获得详细配置步骤。
+## 配置IM模块
+请查看[这个文档](YuchBerry_IM)，获得详细配置步骤。

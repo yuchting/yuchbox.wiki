@@ -1,0 +1,18 @@
+# QQ邮箱无法同步问题
+
+[![](http://clip2net.com/clip/m85555/thumb640/1339119904-clip-19kb.jpg)]
+
+<font color='red'>QQ 邮箱由于提供了自行配置的白名单和[限制IP](http://service.mail.qq.com/cgi-bin/help?subtype=1&&id=20022&&no=1000727)的策略</font>，所以在官方同步的时候，有时候可能会出现问题，请按照如下方式排查问题（首先你得使用浏览器[登陆QQ邮箱](http://mail.qq.com/)）。
+
+<font color='red'>下面的方法可能无效，因为QQ邮箱限制IP需要等待一段时间（1-2天）才会接触限制，才能同步成功。</font>这个问题已经电话过腾讯，得到的答复是无解，只能等待一两天之后再同步看看，说不定就可以同步成了。
+
+* <b>检查是否打开 IMAP/SMTP 配置</b>
+[![](http://clip2net.com/clip/m85555/thumb640/1336036898-clip-17kb.png)]
+[![](http://clip2net.com/clip/m85555/thumb640/1336037016-clip-5kb.png)]
+
+* <b>添加白名单</b>
+[![](http://clip2net.com/clip/m85555/thumb640/1336037125-clip-8kb.png)]
+[![](http://clip2net.com/clip/m85555/thumb640/1336037187-clip-4kb.png)]
+<br>添加 <b>yuchs.com</b> 这个域名到自己的白名单列表里面。
+
+确认完之后，再回到 [语盒官网](http://www.yuchs.com) 登陆，点击同步按钮。如果还是不行，请发送问题到 <b>yuchberry@gmail.com</b> 联系语盒开发者。

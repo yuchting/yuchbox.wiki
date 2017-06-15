@@ -1,0 +1,70 @@
+#  安装更新方法 
+
+
+##  安装语盒客户端 
+* 黑莓系统客户端
+* OTA安装（<b>推荐</b>），手机访问 <b>http://ota.yuchs.com</b> 即可
+* 桌面安装，在下载完相应版本的[打包文件]([https://github.com/yuchting/yuchbox/#下载)之后，解压会获得如下文件夹及文件夹（例如4.5的系统）： <b>WebOTA 4.5.0 client.alx</b>，现在有两种安装方法：
+- 拷贝 WebOTA 文件夹到手机上，然后使用黑莓系统自带的“媒体”（或者“多媒体”）程序浏览到这个文件夹中的 client.jad文件，点击这个文件即可安装。
+- 是用黑莓的桌面管理器，Desktop Manager，安装软件，选择 client.alx 这个文件即可安装。黑莓的桌面管理器需要在网站上下载，可以自行下载。
+
+* Android安卓客户端。可以下载apk文件，然后通过各种方式安装到手机，不过还可以通过各种市场安装：
+- [Android 官方电子市场](https://market.android.com/details?id=com.yuchting.yuchdroid.client)搜索语盒
+- [历趣应用商店](http://www.liqucn.com/rj/72195.shtml)
+- [国内的安卓市场](http://static.apk.hiapk.com/html/2012/01/401052.html)搜索语盒
+
+##  更新语盒 
+个版本功能更新、bug修复说明在[这里](Promote_list)。
+###  1.15.1971 升级到 1.16.2085 
+* 客户端 直接更新安装新版本（手机直接访问 http://ota.yuchs.com）
+* 服务器 直接替换svr.jar重启服务器即可，如果需要增加语电通同步功能，请仔细参看[这里](https://github.com/yuchting/yuchbox/wiki/YuchCaller_Sync)   
+
+###  1.12.1833 升级到 1.15.1971 
+* 客户端 直接更新安装新版本（手机直接访问 http://ota.yuchs.com）
+* 服务器 直接替换svr.jar重启服务器即可。
+
+###  1.11.1633 升级到 1.12.1833 
+* 客户端 直接更新安装新版本（手机直接访问 http://ota.yuchs.com）
+* 服务器 <b>TW用户需要重新授权</b>，否则会无法使用。config.xml文件添加如下字段（如果不关心，可以直接覆盖svr.jar 重启服务器，新版服务器兼容旧版config.xml）
+- <b>EmailAccount</b> Tag 添加 <b>signinName</b> 字段，详细解释见[这里](https://github.com/yuchting/yuchbox/wiki/fill*config*ini#signinName%EF%BC%88%E7%99%BB%E5%BD%95%E9%82%AE%E7%AE%B1%E7%9A%84%E7%99%BB%E5%BD%95%E5%90%8D%EF%BC%8C%E5%A4%A7%E5%A4%9A%E6%95%B0%E7%95%99%E7%A9%BA%E5%8D%B3%E5%8F%AF%EF%BC%89)
+- <b>IMAccount</b> Tag 添加了 <b>xmppHost</b> <b>xmppPort</b> 字段，详细见[这里](https://github.com/yuchting/yuchbox/wiki/YuchBerry_IM#%E9%85%8D%E7%BD%AE%E6%9C%8D%E5%8A%A1%E5%99%A8)
+
+###  1.6.1201 升级到 1.11.1633 
+* 客户端 直接替换安装新版本即可
+* 服务器 直接替换svr.jar重启服务器即可
+
+###  1.5.1071 升级到 1.6.1201 
+* 客户端 直接安装新版本即可
+* 服务器 替换 svr.jar
+- 在config.xml添加一个字段（可以不添加） **disableReport="0"** 用于表示是否禁用上报统计数据，具体的功能见[fill*config*ini#disableReport（禁止发送统计数据）这里]。
+- 可以添加 **IMAccount** tag是服务器推送Gtalk，在这个版本中，语盒添加了IM的测试版本。具体的tag使用见[这里](YuchBerry_IM)。
+
+###  1.3.926 升级到 1.5.1071 
+* 客户端 安装新版本即可
+* 服务器 替换svr.jar即可
+- 在config.xml中添加一个字段 **disableLog="0"** 用于表示是否禁用log日志的输出，默认是关闭的（就是可以输出日志的）。
+
+###  1.2.875 升级到 1.3.926 
+* 客户端 安装新版本即可
+* 服务器 替换svr.jar即可
+
+###  1.1.715 升级到 1.2.875 
+* 客户端
+- 如果使用Weibo模块，请在客户端高级设置里面打开选项
+- 如果使用的是[加密算子](Password_Crypt)加密邮箱密码，请在高级设置里面填写加密算子
+* 服务器更新步骤：
+- 替换 svr.jar
+- 由于服务器去掉了frame.jar 集成进了svr.jar，所以需要把之前的runframe.bat去掉，替换上新的 runframe.bat
+- 如果想使用新功能[加密算子](Password_Crypt)加密邮箱密码，请复制cryptPasswordTool.bat到原来的目录。
+
+###  1.0.584 升级到 1.1.715 
+* 客户端不用管，直接下载直接安装即可
+* 服务器更新步骤：
+- 下载新版服务器程序
+- 使用版本的frame.jar，svr.jar覆盖原来旧的版本
+- 打开旧的config.xml，在 **EmailAccount** tag 中添加如下在两个字段（具体说明在[这里](fill*config*ini)）：
+* sendName="" * 发送邮件的名字*
+* pushHistoryMsg="0" * 是否推送历史邮件*
+- 如果使用SSL方式的语盒，覆盖旧版本的genkey.bat，重新生成一下密钥，不然之前生成的会在3个月内过期。
+- 如果使用frame集成配置工具的话，替换一下commonMailSvr.ini，foxmail的配置有所更改。
+- 增加了一个runFrame_hide.bat的文件，可以使frame集成配置工具隐藏运行。

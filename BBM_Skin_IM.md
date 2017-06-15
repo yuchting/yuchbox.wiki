@@ -1,0 +1,41 @@
+#  更换皮肤的Mod版本 
+
+感谢热心莓友<b>三叶莓</b>（886055#gmail.com）友情制作[IM模块](https://github.com/yuchting/yuchbox/wiki/YuchBerry_IM)的BBM皮肤Mod版本的语盒。（见[下载页面](https://github.com/yuchting/yuchbox/#%E4%B8%8B%E8%BD%BD)）
+
+我之前突然看到<b>三叶莓</b>同学在群里了几张图片，惊讶的发现这位朋友竟然能够更改语盒的代码和图片，实现换肤功能，心里很高兴，同时也在想，为何不让他也把这个发出来让大家也能够用到呢？
+
+###  几番沟通、折腾于是有了…… 
+
+[![](http://clip2net.com/clip/m85555/1333203494-8900-01-31kb.png)]
+
+[![](http://clip2net.com/clip/m85555/1333202652-8900-02-14kb.png)]
+
+###  不到一个星期，这个朋友又贡献了一套Weibo版本的皮肤，真是厉害：
+
+[![](http://clip2net.com/clip/m85555/1333633283-8900-01-62kb.png)]
+
+[![](http://clip2net.com/clip/m85555/1333633323-8900-02-30kb.png)]
+
+###  再接再厉：
+
+[![](http://clip2net.com/clip/m85555/1334327414-8900-01-64kb.png)]
+
+[![](http://clip2net.com/clip/m85555/1334327460-8900-02-16kb.png)]
+
+###  还有呢 
+
+[![](http://clip2net.com/clip/m85555/1336052455-8900-01-125kb.png)]
+
+[![](http://clip2net.com/clip/m85555/1336052693-8900-02-23kb.png)]
+
+[![](http://clip2net.com/clip/m85555/1336052726-8900-03-19kb.png)]
+
+[![](http://clip2net.com/clip/m85555/1336052747-8900-04-10kb.png)]
+
+###  粉色女生版 
+
+[![](http://clip2net.com/clip/m85555/1336185545-8900-01-65kb.png)]
+
+[![](http://clip2net.com/clip/m85555/1336185575-8900-02-27kb.png)]
+
+[![](http://clip2net.com/clip/m85555/1336185597-8900-03-21kb.png)]
