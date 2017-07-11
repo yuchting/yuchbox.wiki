@@ -17,8 +17,8 @@
 * <b>（如果是下载的是服务器的exe版本，请跳过此步）</b> 登录主机，下载[Java Runtime Environment 5.0(以上) （jre）](http://www.java.com/zh_CN/download/manual.jsp)，并进行安装。如果你已经有了Jre，就不需要安装了。判断方法（Windows平台下） ：
 - 开始 -> 运行 -> 输入 cmd -> 输入 java ，如果出现的是一大串英文，而不是“不是内部文件”之类的提示，那么就已经装上了某个版本的java
 - 然后再输入 java -version 如果出现 1.5.x（或者更高版本） 的数字字样，那么就符合要求，不然就需要去重现下载安装。<br />
-** [下载](https://github.com/yuchting/yuchbox/#%E4%B8%8B%E8%BD%BD)语盒服务器程序到计算机上，解压缩到一个文件夹里面。如果有* 多个用户* 共享这台机器，可以下载 * 集成配置工具 **用于配置，集成配置工具的使用看[这里](/Integration*Config*tool)。<br />
-* 打开config.ini文件，进行配置，具体的配置看[这里](fill*config*ini)。
+** [下载](https://github.com/yuchting/yuchbox/#%E4%B8%8B%E8%BD%BD)语盒服务器程序到计算机上，解压缩到一个文件夹里面。如果有* 多个用户* 共享这台机器，可以下载 * 集成配置工具 **用于配置，集成配置工具的使用看[这里](https://github.com/yuchting/yuchbox/wiki/Integration_Config_tool)。<br />
+* 打开config.ini文件，进行配置，具体的配置看[这里](https://github.com/yuchting/yuchbox/wiki/fill_config_ini)。
 - 输入"用户密码"的时候，要记住，客户端需要用的上。
 - “语盒 server 端口” 需要填入分配的端口。（例如 9716）
 - 如果是Windows ，请确保防火墙允许这些端口进行连接。具体步骤帮助，请搜索“windows防火墙例外”。<br />
@@ -57,21 +57,21 @@ service iptables stop
 ```
 * 下载客户端，运行语盒(这里是1.1.716 的服务器版本，可能会有更高版本，具体请访问[这里](https://github.com/yuchting/yuchbox/#%E4%B8%8B%E8%BD%BD))
 ```
-wget http://yuchberry.googlecode.com/files/yuchberry*server*1.1.716.zip
-mv yuchberry*server*1.1.716.zip /usr/
+wget https://github.com/yuchting/yuchbox/releases/download/1.16.2085/yuchsbox_server_1.16.2085.2.zip
+mv yuchsbox_server_1.16.2085.2.zip /usr/
 cd /usr/
 unzip yuch.zip
 ```
 * 如果运行 unzip的时候出现命令找不到请用 yum install unzip 解决 *
 * 配置邮箱信息，具体的配置看[这里](https://github.com/yuchting/yuchbox/wiki/fill_config_ini)
 ```
-cd /usr/yuchberry_server_1.1.716
+cd /usr/yuchsbox_server_1.16.2085.2
 vim config.xml
 ```
 * Windows 控制远程SSH linux，建议使用 notepad++ *
 * 测试运行，查看config.xml是否填写错误。
 ```
-cd /usr/yuchberry_server_1.1.716
+cd /usr/yuchsbox_server_1.16.2085.2
 java -jar svr.jar
 ```
 如果出现 “prepare OK”的字样表示账户准备成功。否则就需要到[这里](https://github.com/yuchting/yuchbox/wiki/Connect_Error_info)查找问题出现在那里了。 
@@ -100,11 +100,11 @@ java -Xms16m -Xmx40M -jar svr.jar &
 
 ###  测试服务器 
 * 检查端口是否打开。到[这里](http://www.t1shopper.com/tools/port-scan/)输入你的IP地址(如果你是花生壳域名，需要用ping命令解析一下域名)和配置的端口，检查是否打开，如果没有打开，检查之前的步骤是否有问题。<font color="red">很多问题都是端口没有打开导致的。</font>
-* 如果出现问题，请到[这里](https://github.com/yuchting/yuchbox/wiki/Connect*Error*info#服务器条目)排查问题所在。
+* 如果出现问题，请到[这里](https://github.com/yuchting/yuchbox/wiki/Connect_Error_info#服务器条目)排查问题所在。
 
 ##  配置客户端 
 
-** 首先要确认自己的手机上面的Service Book是否含有 *CMIME条目** ，如果没有，需要到网上搜索一个合适的带有CMIME 的Service Book，也可以去[这里](https://github.com/yuchting/yuchbox/downloads/list)下载一个网上流传已久的6项的Service Book。
+** 首先要确认自己的手机上面的Service Book是否含有 *CMIME条目** ，如果没有，需要到网上搜索一个合适的带有CMIME 的Service Book，也可以去[这里](http://bbs.yuchs.com/read.php?tid=10)下载一个网上流传已久的6项的Service Book。
 
 * [下载](https://github.com/yuchting/yuchbox/downloads/list)客户端到电脑，通过 Desktop Manager 安装。OTA 版本在这里。
 
@@ -121,7 +121,7 @@ java -Xms16m -Xmx40M -jar svr.jar &
 * 选择SSL。可以留空。这个需要服务器配合，在如何配置更加安全的SSL链接文章中，有解释如何使用语盒配置SSL。
 
 ## 连接测试及其它问题
-[连接测试及其它问题](https://github.com/yuchting/yuchbox/wiki/ADSL*DDNS_yuchberry?ts=1290778638&updated=ADSL_DDNS*yuchberry#连接测试)
+[连接测试及其它问题](https://github.com/yuchting/yuchbox/wiki/ADSL_DDNS_yuchberry)
 
 ## 使用指南
 [使用指南](https://github.com/yuchting/yuchbox/wiki/Use_introduction)
