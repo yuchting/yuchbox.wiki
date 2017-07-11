@@ -8,7 +8,7 @@
 *[https://github.com/yuchting/yuchbox/wiki/Password_Crypt 加密自己的邮件密码]<br />
 *[https://github.com/yuchting/yuchbox/wiki/fill_APN 填写客户端APN]<br />
 *[https://github.com/yuchting/yuchbox/wiki/YuchCaller_Sync 语电通同步服务器]<br />
-[https://github.com/yuchting/yuchbox/wiki/Independent_Host_yuchberry 配置独立主机]<br />
+[https://github.com/yuchting/yuchbox/wiki/Independent_Host_yuchberry 配置独立主机(VPS主机或其他公网IP主机)]<br />
 *[https://github.com/yuchting/yuchbox/wiki/Integration_Config_tool 集成配置工具]<br />
 [https://github.com/yuchting/yuchbox/wiki/Use_introduction 使用语盒]<br />
 *[https://github.com/yuchting/yuchbox/wiki/Location_Mail 使用位置信息]<br />
