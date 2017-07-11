@@ -63,18 +63,18 @@ cd /usr/
 unzip yuch.zip
 ```
 * 如果运行 unzip的时候出现命令找不到请用 yum install unzip 解决 *
-* 配置邮箱信息，具体的配置看[这里](fill*config*ini)
+* 配置邮箱信息，具体的配置看[这里](https://github.com/yuchting/yuchbox/wiki/fill_config_ini)
 ```
-cd /usr/yuchberry*server*1.1.716
+cd /usr/yuchberry_server_1.1.716
 vim config.xml
 ```
 * Windows 控制远程SSH linux，建议使用 notepad++ *
 * 测试运行，查看config.xml是否填写错误。
 ```
-cd /usr/yuchberry*server*1.1.716
+cd /usr/yuchberry_server_1.1.716
 java -jar svr.jar
 ```
-如果出现 “prepare OK”的字样表示账户准备成功。否则就需要到[这里](Connect*Error*info)查找问题出现在那里了。 
+如果出现 “prepare OK”的字样表示账户准备成功。否则就需要到[这里](https://github.com/yuchting/yuchbox/wiki/Connect_Error_info)查找问题出现在那里了。 
 * 按 Ctrl+C 终止上面的程序，在语盒当前目录执行
 ```
 nohup java -jar svr.jar &
