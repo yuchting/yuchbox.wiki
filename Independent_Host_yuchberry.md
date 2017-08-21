@@ -37,20 +37,11 @@ echo export LC*CTYPE=\"zh*CN.utf8\" >> /etc/bashrc
 echo export LANG=\"zh_CN.utf8\" >> /etc/bashrc
 echo "" >> /etc/bashrc
 ```
-* 解决包依赖关系，安装IBM JRE，如果你已经有了java 运行环境就可以不需要在安装了。
+* 直接安装java：
 ```
-yum install -y compat-libstdc++** libXp**
-wget http://dl.dropbox.com/u/182853/ibm-java-i386-jre-6.0-9.0.i386.rpm
-rpm -ivh ibm-java-i386-jre-6.0-9.0.i386.rpm
-rm -f ibm-java-i386-jre-6.0-9.0.i386.rpm
+yum install -y java
 ```
 * 使用 java -version 查看是否安装成功。*
-* 设置PATH：
-```
-echo "export PATH=/opt/ibm/java-i386-60/jre/bin:\$PATH" >> /etc/profile
-echo "export PATH=/opt/ibm/java-i386-60/jre/bin:\$PATH" >> /etc/bashrc
-echo "" >> /etc/bashrc
-```
 * (可选步骤)关闭iptables允许用户连接：
 ```
 service iptables stop
