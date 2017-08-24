@@ -28,12 +28,12 @@
 需要自己懂得最基本的Linux命令操作方式，如何登录服务器等等，请自行谷歌百度。<br />* 感谢莓友 joyoner 的亲情投稿 *
 * 设置 Locale，主要解决乱码问题
 ```
-echo export LC*ALL=\"zh*CN.utf8\" >> /etc/profile
-echo export LC*CTYPE=\"zh*CN.utf8\" >> /etc/profile
+echo export LC_ALL=\"zh_CN.utf8\" >> /etc/profile
+echo export LC_CTYPE=\"zh_CN.utf8\" >> /etc/profile
 echo export LANG=\"zh_CN.utf8\" >> /etc/profile
 echo "" >> /etc/profile
-echo export LC*ALL=\"zh*CN.utf8\" >> /etc/bashrc
-echo export LC*CTYPE=\"zh*CN.utf8\" >> /etc/bashrc
+echo export LC_ALL=\"zh_CN.utf8\" >> /etc/bashrc
+echo export LC_CTYPE=\"zh_CN.utf8\" >> /etc/bashrc
 echo export LANG=\"zh_CN.utf8\" >> /etc/bashrc
 echo "" >> /etc/bashrc
 ```
